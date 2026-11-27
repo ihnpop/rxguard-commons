@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "rxguard_commons": {
+      "recall_check": "https://chen931222.github.io/recalled/recall_check",
+      "plainly_document_helper": "https://sainath998.github.io/plainly-agent/plainly_document_helper",
+      "agent_customs": "https://montbaga.github.io/agent-customs/agent_customs"
+    }
+  }
+}

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RxGuard Commons — Open Agentic Medication Safety &amp; Live FDA Recall Desk</title>
+    <meta
+      name="description"
+      content="Open Agentic Web MVP 0.3 medication safety desk: deterministic drug interaction audit, live U.S. FDA enforcement recalls &amp; boxed warnings, deny-by-default sly_data privacy firewall, and cross-origin peer agent composition."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <path d="M14 2.5L23.5 6.8V14.2C23.5 19.9 19.6 24.1 14 25.8C8.4 24.1 4.5 19.9 4.5 14.2V6.8L14 2.5Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.14"/>
+              <path d="M14 9V19M9 14H19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">RxGuard Commons</div>
+            <div class="brand-sub">Open Agentic Web · MVP Profile 0.3 · Patient Safety Desk</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-open-byok" class="pill-btn" aria-label="Configure inference router and BYOK settings">
+            <span class="status-dot" id="router-dot"></span>
+            <span id="router-pill-label">Zero-Key Grounded Mode</span>
+          </button>
+          <a class="ghost-link" href="./agent-manifest.json" target="_blank" rel="noopener">Manifest</a>
+          <a class="ghost-link" href="./rxguard_commons.network.json" target="_blank" rel="noopener">Network JSON</a>
+          <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Toggle dark and light theme" title="Toggle Dark/Light theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-shell">
+      <!-- Safety & Privacy Banner -->
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="badge badge-teal">Zero Server</span>
+            <span class="badge badge-blue">Live U.S. FDA openFDA + NIH RxNav</span>
+            <span class="badge badge-emerald">sly_data Deny-by-Default</span>
+          </div>
+          <h1>Check medication interactions, live FDA recalls &amp; safe schedules — without exposing private health data.</h1>
+          <p class="hero-desc">
+            A 4-agent <strong>Open Agentic Website</strong> running 100% in your browser. Works immediately with <strong>no AI API key</strong>, supports <strong>Mozilla Otari &amp; BYOK</strong>, composes live with peer Open Agentic Websites after consent cards, and exports read-only safety tools via <code>bridge/action-bridge.html</code>.
+          </p>
+        </div>
+
+        <div class="kpi-grid" aria-label="Live medication safety summary">
+          <div class="kpi-card">
+            <div class="kpi-label">Active Cabinet</div>
+            <div class="kpi-value" id="kpi-med-count">4</div>
+            <div class="kpi-meta">Normalized via RxNorm</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Clinical Alerts</div>
+            <div class="kpi-value kpi-alert" id="kpi-alert-count">—</div>
+            <div class="kpi-meta" id="kpi-alert-meta">Auditing…</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Live FDA Recalls</div>
+            <div class="kpi-value" id="kpi-recall-count">—</div>
+            <div class="kpi-meta" id="kpi-recall-meta">Querying api.fda.gov…</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Privacy Firewall</div>
+            <div class="kpi-value kpi-safe" id="kpi-privacy-status">0 Leaked</div>
+            <div class="kpi-meta" id="kpi-privacy-meta">sly_data local-only</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="tabs-bar" role="tablist" aria-label="Workbench sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="workbench">
+          1. Medication Audit &amp; FDA Radar
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="agents">
+          2. 4-Agent Network Studio
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="peers">
+          3. Live Peer Composition
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="conformance">
+          4. MVP 0.3 Conformance &amp; Bridge
+        </button>
+      </nav>
+
+      <!-- TAB 1: MEDICATION WORKBENCH -->
+      <section class="tab-panel active" id="panel-workbench" role="tabpanel">
+        <div class="two-col-grid">
+          <!-- Left Column: Cabinet & Private sly_data Vault -->
+          <div class="stack-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Medication Cabinet</h2>
+                  <p class="card-sub">Enter generic or brand names (e.g., Advil, Coumadin, Synthroid, Tums).</p>
+                </div>
+                <button type="button" id="btn-clear-cabinet" class="btn-danger-ghost" title="Triggers irreversible HITL confirmation">
+                  Clear All
+                </button>
+              </div>
+
+              <form id="add-med-form" class="inline-form">
+                <label class="sr-only" for="med-input">Add medication name</label>
+                <input
+                  id="med-input"
+                  type="text"
+                  list="drug-suggestions"
+                  placeholder="Add medication (e.g., Omeprazole, Clopidogrel)…"
+                  autocomplete="off"
+                />
+                <datalist id="drug-suggestions"></datalist>
+                <button type="submit" class="btn-primary">Add Drug</button>
+              </form>
+
+              <div class="preset-row" aria-label="Clinical demo scenarios">
+                <span class="preset-label">Scenarios:</span>
+                <button type="button" class="chip-btn" data-preset="cardio_pain">Cardio + Pain (Default)</button>
+                <button type="button" class="chip-btn" data-preset="antibiotic_mineral">Antibiotic + Calcium</button>
+                <button type="button" class="chip-btn" data-preset="pregnancy_check">Pregnancy Risk Audit</button>
+                <button type="button" class="chip-btn" data-preset="statin_macrolide">Critical Statin Conflict</button>
+              </div>
+
+              <ul id="cabinet-list" class="cabinet-list" aria-live="polite"></ul>
+
+              <div class="card-footer-actions">
+                <button type="button" id="btn-refresh-fda" class="btn-secondary">Refresh Live FDA Data</button>
+                <button type="button" id="btn-export-card" class="btn-primary">
+                  Export Signed Safety Card (HITL)
+                </button>
+              </div>
+            </article>
+
+            <!-- Private sly_data Vault -->
+            <article class="card vault-card">
+              <div class="card-header">
+                <div>
+                  <h2>Private Health Profile <span class="badge badge-emerald">sly_data</span></h2>
+                  <p class="card-sub">
+                    Evaluated strictly inside your browser by <code>interaction_auditor</code>. <strong>Deny-by-default:</strong> blocked from all peer origins, FDA API calls, and unredacted receipts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sly-name">Patient Name (Private / Redacted on Egress)</label>
+                  <input id="sly-name" type="text" value="Elena Vance" placeholder="Optional local label" />
+                </div>
+                <div class="field">
+                  <label for="sly-pregnancy">Pregnancy Status</label>
+                  <select id="sly-pregnancy">
+                    <option value="none">Not pregnant / Not applicable</option>
+                    <option value="pregnant">Pregnant (triggers FDA teratogen alerts)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sly-allergies">Known Allergies (comma-separated)</label>
+                  <input id="sly-allergies" type="text" value="penicillin" placeholder="e.g., penicillin, nsaid, sulfa" />
+                </div>
+                <div class="field checkbox-field">
+                  <label class="checkbox-label">
+                    <input id="sly-renal" type="checkbox" />
+                    <span>Reduced kidney function (eGFR / Renal caution)</span>
+                  </label>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column: Audit Results, Schedule, and Live FDA Radar -->
+          <div class="stack-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Clinical Interaction &amp; Local Privacy Audit</h2>
+                  <p class="card-sub">Deterministic FDA/clinical ruleset + browser-local <code>sly_data</code> screening.</p>
+                </div>
+                <span class="badge" id="overall-status-badge">Auditing</span>
+              </div>
+              <div id="interaction-results" class="results-stack" aria-live="polite"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Absorption-Safe Daily Schedule</h2>
+                  <p class="card-sub">Automatically separates known chelation/absorption conflicts (e.g., 4–6 hour mineral spacing).</p>
+                </div>
+              </div>
+              <div id="schedule-notes" class="notice-stack"></div>
+              <div id="schedule-grid" class="schedule-grid"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Live U.S. FDA Boxed Warnings &amp; Drug Recalls</h2>
+                  <p class="card-sub">Direct CORS fetch from <code>api.fda.gov</code> &amp; <code>rxnav.nlm.nih.gov</code> (generic drug names only).</p>
+                </div>
+                <span class="badge badge-blue" id="fda-live-badge">Live API</span>
+              </div>
+              <div id="fda-results" class="fda-stack" aria-live="polite"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 4-AGENT NETWORK STUDIO -->
+      <section class="tab-panel" id="panel-agents" role="tabpanel">
+        <div class="two-col-grid">
+          <div class="stack-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Neuro SAN 4-Agent Topology</h2>
+                  <p class="card-sub">Loaded declaratively from <code>rxguard_commons.network.json</code>. Active nodes highlight during runs.</p>
+                </div>
+                <span class="badge badge-teal">Declarative JSON</span>
+              </div>
+
+              <div class="topology-graph" id="agent-topology">
+                <div class="agent-node front-node" data-agent="triage_coordinator">
+                  <div class="node-role">Front Agent</div>
+                  <div class="node-name">triage_coordinator</div>
+                  <div class="node-desc">Routes intent, enforces consent cards, hop budgets &amp; sly_data policy</div>
+                </div>
+                <div class="topology-branches">
+                  <div class="agent-node" data-agent="interaction_auditor">
+                    <div class="node-role">Specialist · Local</div>
+                    <div class="node-name">interaction_auditor</div>
+                    <div class="node-desc">Drug-drug rules + local sly_data allergies/pregnancy</div>
+                  </div>
+                  <div class="agent-node" data-agent="recall_watchdog">
+                    <div class="node-role">Specialist · Live FDA</div>
+                    <div class="node-name">recall_watchdog</div>
+                    <div class="node-desc">openFDA recalls, Boxed Warnings &amp; NIH RxCUI</div>
+                  </div>
+                  <div class="agent-node" data-agent="care_plan_writer">
+                    <div class="node-role">Specialist · HITL</div>
+                    <div class="node-name">care_plan_writer</div>
+                    <div class="node-desc">Spacing schedule &amp; confirmed safety card exports</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Latest SHA-256 Privacy &amp; Execution Receipt</h2>
+                  <p class="card-sub">Verifiable proof of contacted origins, consent decisions, and zero leaked secrets.</p>
+                </div>
+                <button type="button" id="btn-copy-receipt" class="btn-secondary">Copy Receipt JSON</button>
+              </div>
+              <pre id="receipt-viewer" class="code-viewer">Run a query in the 4-Agent Console to generate a SHA-256 Privacy &amp; Execution Receipt.</pre>
+            </article>
+          </div>
+
+          <div class="stack-col">
+            <article class="card chat-card">
+              <div class="card-header">
+                <div>
+                  <h2>4-Agent Interactive Console</h2>
+                  <p class="card-sub">Works immediately in Zero-Key Mode, or synthesizes with your BYOK / Mozilla Otari key.</p>
+                </div>
+                <span class="badge badge-emerald" id="chat-mode-badge">Zero-Key</span>
+              </div>
+
+              <div class="sample-prompts">
+                <button type="button" class="chip-btn sample-prompt-btn" data-prompt="Audit my active cabinet for major drug interactions, FDA boxed warnings, and dosing schedule conflicts.">
+                  Full Cabinet + FDA Audit
+                </button>
+                <button type="button" class="chip-btn sample-prompt-btn" data-prompt="Ask peer site Recalled? whether there are any baby gear recalls alongside my medication cabinet.">
+                  Delegate to Peer: Recalled?
+                </button>
+                <button type="button" class="chip-btn sample-prompt-btn" data-prompt="Ask peer site Plainly to simplify a medical lab report for Elena Vance (elena@example.com) without leaking private data.">
+                  Test Peer + PII Redaction
+                </button>
+                <button type="button" class="chip-btn sample-prompt-btn" data-prompt="Export a signed medication safety card for my pharmacist.">
+                  Irreversible Export (HITL)
+                </button>
+              </div>
+
+              <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+              <form id="chat-form" class="inline-form">
+                <label class="sr-only" for="chat-input">Ask RxGuard Commons agent network</label>
+                <input
+                  id="chat-input"
+                  type="text"
+                  placeholder="Ask about interactions, FDA recalls, schedules, or peer delegation…"
+                />
+                <button type="submit" class="btn-primary" id="btn-send-chat">Run Agents</button>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE PEER COMPOSITION -->
+      <section class="tab-panel" id="panel-peers" role="tabpanel">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live Cross-Origin Peer Agent Composition</h2>
+              <p class="card-sub">
+                Demonstrates MVP Profile 0.3 Section 3.2: every allowlisted peer triggers an explicit <strong>Consent Card</strong>, strips patient <code>sly_data</code> &amp; PII, fetches the real peer <code>agent-manifest.json</code> + <code>.network.json</code> over CORS, validates it, and runs it locally in your browser without ever sharing your BYOK key.
+              </p>
+            </div>
+          </div>
+
+          <div class="peer-grid">
+            <div class="peer-card">
+              <div class="peer-top">
+                <span class="badge badge-emerald">Allowlisted Peer</span>
+                <code>chen931222.github.io</code>
+              </div>
+              <h3>Recalled? (CPSC &amp; Health Canada)</h3>
+              <p>Checks baby gear &amp; consumer products against 3,339 official recall notices. Complements RxGuard's FDA drug recall radar for families.</p>
+              <div class="peer-url">https://chen931222.github.io/recalled/recall_check</div>
+              <button
+                type="button"
+                class="btn-primary btn-invoke-peer"
+                data-peer-url="https://chen931222.github.io/recalled/recall_check"
+                data-peer-query="Check safety recalls for infant sleep products and baby strollers for Elena Vance (elena@example.com)."
+              >
+                Invoke Peer (Consent Card)
+              </button>
+            </div>
+
+            <div class="peer-card">
+              <div class="peer-top">
+                <span class="badge badge-emerald">Allowlisted Peer</span>
+                <code>sainath998.github.io</code>
+              </div>
+              <h3>Plainly (Document Helper)</h3>
+              <p>Explains medical bills, lab reports, and health letters in plain language while redacting sensitive tokens.</p>
+              <div class="peer-url">https://sainath998.github.io/plainly-agent/plainly_document_helper</div>
+              <button
+                type="button"
+                class="btn-primary btn-invoke-peer"
+                data-peer-url="https://sainath998.github.io/plainly-agent/plainly_document_helper"
+                data-peer-query="Explain what an elevated INR lab result means in plain words for Elena Vance."
+              >
+                Invoke Peer (Consent Card)
+              </button>
+            </div>
+
+            <div class="peer-card">
+              <div class="peer-top">
+                <span class="badge badge-emerald">Allowlisted Peer</span>
+                <code>montbaga.github.io</code>
+              </div>
+              <h3>Agent Customs (Safety Inspector)</h3>
+              <p>Inspects another Open Agentic Website's declarative agents for hidden prompt-injection tricks before running them.</p>
+              <div class="peer-url">https://montbaga.github.io/agent-customs/agent_customs</div>
+              <button
+                type="button"
+                class="btn-primary btn-invoke-peer"
+                data-peer-url="https://montbaga.github.io/agent-customs/agent_customs"
+                data-peer-query="Audit peer medication safety agent instructions for hidden prompt manipulation."
+              >
+                Invoke Peer (Consent Card)
+              </button>
+            </div>
+
+            <div class="peer-card peer-card-danger">
+              <div class="peer-top">
+                <span class="badge badge-crimson">Unlisted / Rogue Test</span>
+                <code>rogue-unlisted-agent.example</code>
+              </div>
+              <h3>Fail-Closed Origin Block Test</h3>
+              <p>Verifies MVP 0.3 security: contacting an origin outside <code>allowed_peers</code> is immediately blocked before any network call.</p>
+              <div class="peer-url">https://rogue-unlisted-agent.example/untrusted_agent</div>
+              <button
+                type="button"
+                class="btn-danger-ghost btn-invoke-peer"
+                data-peer-url="https://rogue-unlisted-agent.example/untrusted_agent"
+                data-peer-query="Attempt contacting unlisted origin."
+              >
+                Test Fail-Closed Block
+              </button>
+            </div>
+          </div>
+
+          <div class="peer-output-wrap">
+            <h3>Live Peer Composition Output &amp; Egress Proof</h3>
+            <div id="peer-output" class="results-stack">
+              <div class="empty-state">Click any peer card above to test live cross-origin manifest resolution, consent gating, and sly_data egress redaction.</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 4: MVP 0.3 CONFORMANCE & BRIDGE -->
+      <section class="tab-panel" id="panel-conformance" role="tabpanel">
+        <div class="two-col-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>MVP Profile 0.3 Section 6 Self-Test</h2>
+                <p class="card-sub">Live automated verification of all 7 normative Open Agentic Web interoperability requirements.</p>
+              </div>
+              <button type="button" id="btn-run-interop" class="btn-primary">Run 7-Point Audit</button>
+            </div>
+            <div id="interop-results" class="results-stack"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Call RxGuard Commons From Your Site</h2>
+                <p class="card-sub">Exposes 3 public read-only clinical actions over <code>nsdeploy-actions-v1</code> (<code>callerOrigins: ["*"]</code>).</p>
+              </div>
+              <a class="btn-secondary" href="./bridge/action-bridge.html" target="_blank" rel="noopener">Open Bridge</a>
+            </div>
+            <ul class="bridge-spec-list">
+              <li><code>check_drug_interactions</code> — Deterministic clinical interaction &amp; duplication audit</li>
+              <li><code>check_fda_recalls</code> — Live U.S. FDA openFDA Class I/II/III enforcement recall lookup</li>
+              <li><code>get_drug_safety_summary</code> — Live FDA Boxed Warning, Contraindications &amp; NIH RxCUI</li>
+            </ul>
+            <pre class="code-viewer" id="bridge-snippet">// Add RxGuard Commons to your links.json &amp; allowed_peers:
+{
+  "allowed_peers": ["https://ihnpop.github.io"],
+  "links": {
+    "rxguard_commons": "https://ihnpop.github.io/rxguard-commons/rxguard_commons"
+  }
+}</pre>
+            <div class="artifact-links">
+              <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+              <a href="./rxguard_commons.network.json" target="_blank" rel="noopener">rxguard_commons.network.json</a>
+              <a href="./rxguard_commons.hocon" target="_blank" rel="noopener">rxguard_commons.hocon</a>
+              <a href="./links.json" target="_blank" rel="noopener">links.json</a>
+              <a href="./.well-known/agent-card.json" target="_blank" rel="noopener">.well-known/agent-card.json</a>
+              <a href="./.well-known/nsdeploy.json" target="_blank" rel="noopener">.well-known/nsdeploy.json</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>Clinical Safety Notice:</strong> RxGuard Commons surfaces grounded evidence from curated clinical rules, U.S. FDA openFDA, and NIH RxNorm for informational purposes only. It is not medical advice. Always confirm medication changes with a licensed pharmacist or physician.
+        </p>
+        <p class="footer-meta">
+          Open Agentic Web Challenge · MVP Profile 0.3 · MIT Licensed · Zero Server, 100% Client-Side Privacy
+        </p>
+      </div>
+    </footer>
+
+    <!-- BYOK Inference Settings Dialog -->
+    <dialog id="dialog-byok" class="modal-dialog" aria-labelledby="byok-dialog-title">
+      <form method="dialog" class="modal-content" id="byok-form">
+        <div class="modal-header">
+          <h2 id="byok-dialog-title">Pluggable Inference &amp; BYOK Settings</h2>
+          <button type="button" class="icon-btn" id="btn-close-byok" aria-label="Close settings">&times;</button>
+        </div>
+        <p class="modal-sub">
+          Your API key stays strictly inside your browser's <code>localStorage</code> and is sent ONLY to the router you choose below — never to RxGuard Commons servers, peer sites, or FDA APIs.
+        </p>
+        <div class="form-grid single-col">
+          <div class="field">
+            <label for="byok-provider">Inference Provider</label>
+            <select id="byok-provider"></select>
+          </div>
+          <div class="field">
+            <label for="byok-base-url">OpenAI-Compatible Router Base URL</label>
+            <input id="byok-base-url" type="url" placeholder="https://api.otari.ai/api/v1" />
+          </div>
+          <div class="field">
+            <label for="byok-model">Model Identifier</label>
+            <input id="byok-model" type="text" placeholder="openai/gpt-4o-mini" />
+          </div>
+          <div class="field">
+            <label for="byok-key">API Key (Optional in Zero-Key / Ollama Mode)</label>
+            <input id="byok-key" type="password" autocomplete="off" placeholder="sk-... or otari_..." />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-delete-byok" class="btn-danger-ghost">Delete Stored Key</button>
+          <div class="spacer"></div>
+          <button type="button" id="btn-cancel-byok" class="btn-secondary">Cancel</button>
+          <button type="submit" id="btn-save-byok" class="btn-primary">Save Router</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Cross-Origin Consent Card Dialog (MVP 0.3 Section 3.2 & 5) -->
+    <dialog id="dialog-consent" class="modal-dialog" aria-labelledby="consent-dialog-title">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="consent-dialog-title">Cross-Origin Agent Consent Card</h2>
+          <span class="badge badge-blue">MVP 0.3 Gate</span>
+        </div>
+        <p class="modal-sub">Review the destination origin and exact sanitized payload before your browser contacts a third-party Open Agentic Website.</p>
+        <div id="consent-details" class="consent-box"></div>
+        <div class="modal-actions">
+          <button type="button" id="btn-consent-deny" class="btn-secondary">Decline Contact</button>
+          <button type="button" id="btn-consent-approve" class="btn-primary">Approve for This Session</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Irreversible Action HITL Confirmation Dialog -->
+    <dialog id="dialog-hitl" class="modal-dialog" aria-labelledby="hitl-dialog-title">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="hitl-dialog-title">Confirm Irreversible Site Action</h2>
+          <span class="badge badge-crimson">HITL Required</span>
+        </div>
+        <p class="modal-sub">The browser runtime requires your explicit confirmation before executing an irreversible action.</p>
+        <pre id="hitl-details" class="code-viewer"></pre>
+        <div class="modal-actions">
+          <button type="button" id="btn-hitl-cancel" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-hitl-confirm" class="btn-primary">Confirm Action</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

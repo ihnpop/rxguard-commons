@@ -1,0 +1,32 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rxguard_commons",
+      "front_man": "triage_coordinator",
+      "aliases": [
+        "rxguard_commons",
+        "triage_coordinator",
+        "medication_safety"
+      ],
+      "url": "rxguard_commons"
+    }
+  ],
+  "imports": [
+    {
+      "alias": "recall_check",
+      "url": "https://chen931222.github.io/recalled/recall_check"
+    },
+    {
+      "alias": "plainly_document_helper",
+      "url": "https://sainath998.github.io/plainly-agent/plainly_document_helper"
+    },
+    {
+      "alias": "agent_customs",
+      "url": "https://montbaga.github.io/agent-customs/agent_customs"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

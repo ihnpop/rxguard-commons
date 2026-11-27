@@ -1,0 +1,63 @@
+# RxGuard Commons — Canonical Neuro SAN Agent Network (HOCON)
+# Profile: Worldwide Agentic Web MVP 0.3
+# Note: rxguard_commons.network.json is the resolved JSON serialization loaded by browsers.
+
+{
+  "metadata": {
+    "name": "rxguard_commons",
+    "version": "1.0.0",
+    "profile": "worldwide-agentic-web-mvp-0.3",
+    "description": "Four-agent Open Agentic Web medication safety desk with live openFDA recalls, deterministic interaction rules, deny-by-default sly_data privacy, and consent-gated peer composition."
+  },
+  "llm_config": {
+    "model_name": "openai/gpt-4o-mini",
+    "temperature": 0.1
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "triage_coordinator",
+      "function": {
+        "description": "Front agent routing medication safety audits, live FDA recalls, dosing schedules, and peer-agent delegation."
+      },
+      "instructions": "Route interaction checks to interaction_auditor, live FDA checks to recall_watchdog, scheduling to care_plan_writer, and non-drug recall or document simplification to allowlisted peer sites after visitor consent. Never leak sly_data across origins.",
+      "tools": [
+        "interaction_auditor",
+        "recall_watchdog",
+        "care_plan_writer",
+        "https://chen931222.github.io/recalled/recall_check",
+        "https://sainath998.github.io/plainly-agent/plainly_document_helper",
+        "https://montbaga.github.io/agent-customs/agent_customs"
+      ]
+    },
+    {
+      "name": "interaction_auditor",
+      "function": {
+        "description": "Audits drug-drug interactions, therapeutic duplications, and local sly_data allergy/pregnancy alerts."
+      },
+      "instructions": "Use website_get_cabinet_state and website_check_drug_interactions to report grounded interaction evidence.",
+      "tools": ["website_get_cabinet_state", "website_check_drug_interactions"]
+    },
+    {
+      "name": "recall_watchdog",
+      "function": {
+        "description": "Queries live U.S. FDA openFDA enforcement recalls and drug safety labeling."
+      },
+      "instructions": "Use website_check_fda_recalls and website_get_drug_safety_summary with exact FDA citations.",
+      "tools": ["website_check_fda_recalls", "website_get_drug_safety_summary"]
+    },
+    {
+      "name": "care_plan_writer",
+      "function": {
+        "description": "Builds conflict-free daily dosing schedules and handles confirmed cabinet exports."
+      },
+      "instructions": "Use website_build_dosing_schedule and defer irreversible confirmations to the browser runtime.",
+      "tools": [
+        "website_build_dosing_schedule",
+        "website_add_medication_to_cabinet",
+        "website_export_signed_safety_card",
+        "website_clear_medication_cabinet"
+      ]
+    }
+  ]
+}

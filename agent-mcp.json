@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "rxguard_commons",
+  "front_man": "triage_coordinator",
+  "available": false,
+  "reason": "Static GitHub Pages deployment; cross-origin callers can invoke read-only clinical actions via ./bridge/action-bridge.html (nsdeploy-actions-v1)."
+}

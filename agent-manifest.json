@@ -1,0 +1,121 @@
+{
+  "brand": "RxGuard Commons — Open Agentic Medication Safety Desk",
+  "version": "1.0.0",
+  "profile": "worldwide-agentic-web-mvp-0.3",
+  "networks": [
+    {
+      "name": "rxguard_commons",
+      "front_man": "triage_coordinator",
+      "hocon": "./rxguard_commons.network.json",
+      "description": "Privacy-first 4-agent medication safety desk: checks drug-drug interactions, live U.S. FDA drug recalls & boxed warnings, builds absorption-safe dosing schedules, and composes with peer Open Agentic Websites while keeping patient health data strictly inside deny-by-default sly_data.",
+      "tags": [
+        "healthcare",
+        "social-good",
+        "patient-safety",
+        "openfda",
+        "privacy-preserving",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Audit my active cabinet (Warfarin, Ibuprofen, Levothyroxine, Calcium Carbonate) for major interactions and spacing conflicts.",
+        "Check live U.S. FDA enforcement recalls and boxed warnings for Metformin and Lisinopril.",
+        "Build a daily dosing schedule that avoids absorption conflicts between Levothyroxine and Calcium.",
+        "Ask peer site Recalled? whether there are any safety recalls for a baby stroller or infant formula alongside my medications.",
+        "Ask peer site Plainly to explain a medical lab report snippet without sharing my personal health profile."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "zero_key_workbench": true,
+    "supported_providers": [
+      "mozilla-otari",
+      "openai",
+      "openrouter",
+      "gemini-openai-compat",
+      "groq",
+      "ollama-local"
+    ]
+  },
+  "allowed_peers": [
+    "https://chen931222.github.io",
+    "https://sainath998.github.io",
+    "https://montbaga.github.io",
+    "https://agent-atlas-phi.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "consent_required": true,
+    "sly_data_default": "deny",
+    "note": "Calls only explicitly allowlisted peer origins after the visitor approves an interactive Consent Card. Patient sly_data is never forwarded across origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rxguard_commons",
+    "front_man": "triage_coordinator",
+    "available": false,
+    "reason": "Static GitHub Pages deployment; cross-origin callers should use the nsdeploy-actions-v1 bridge at ./bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0F766E",
+    "accent": "#0369A1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rxguard_commons",
+        "front_man": "triage_coordinator",
+        "aliases": [
+          "rxguard_commons",
+          "triage_coordinator",
+          "medication_safety"
+        ],
+        "url": "rxguard_commons"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "recall_check",
+        "url": "https://chen931222.github.io/recalled/recall_check"
+      },
+      {
+        "alias": "plainly_document_helper",
+        "url": "https://sainath998.github.io/plainly-agent/plainly_document_helper"
+      },
+      {
+        "alias": "agent_customs",
+        "url": "https://montbaga.github.io/agent-customs/agent_customs"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_cabinet_state",
+      "check_drug_interactions",
+      "check_fda_recalls",
+      "get_drug_safety_summary",
+      "build_dosing_schedule",
+      "add_medication_to_cabinet",
+      "export_signed_safety_card",
+      "clear_medication_cabinet"
+    ]
+  }
+}

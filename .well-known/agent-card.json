@@ -1,0 +1,40 @@
+{
+  "name": "RxGuard Commons",
+  "description": "Open Agentic Web medication safety desk: deterministic drug-drug interaction audit, live U.S. FDA enforcement recall & boxed warning radar, absorption-safe schedule builder, deny-by-default sly_data PHI firewall, and nsdeploy-actions-v1 cross-origin action bridge.",
+  "url": "https://ihnpop.github.io/rxguard-commons/",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "check_drug_interactions",
+      "name": "Check Drug-Drug & Condition Interactions",
+      "description": "Deterministic clinical interaction audit with severity grading (CONTRAINDICATED / MAJOR / MODERATE), mechanism, and spacing advice.",
+      "tags": ["medication-safety", "healthcare", "drug-interactions"]
+    },
+    {
+      "id": "check_fda_recalls",
+      "name": "Check Live U.S. FDA Drug Recalls",
+      "description": "Queries live openFDA Drug Enforcement API for Class I/II/III recalls with recall numbers and firm names.",
+      "tags": ["openfda", "recalls", "patient-safety"]
+    },
+    {
+      "id": "get_drug_safety_summary",
+      "name": "Get FDA Boxed Warnings & Label Summary",
+      "description": "Fetches live openFDA drug label boxed warnings, contraindications, and NIH RxNorm identifiers.",
+      "tags": ["openfda", "rxnorm", "boxed-warning"]
+    }
+  ],
+  "openAgenticWeb": {
+    "profile": "worldwide-agentic-web-mvp-0.3",
+    "manifest": "./agent-manifest.json",
+    "network": "./rxguard_commons.network.json",
+    "actionBridge": "./bridge/action-bridge.html"
+  }
+}
