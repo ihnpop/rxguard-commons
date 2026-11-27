@@ -4,10 +4,11 @@
 > Built for the **Open Agentic Web Challenge** (Cognizant AI Lab · Mozilla · AWS) · Conforms to **Worldwide Agentic Web MVP Profile 0.3**
 
 [![Live Site](https://img.shields.io/badge/Live_Agentic_Website-GitHub_Pages-0F766E?style=flat-square)](https://ihnpop.github.io/rxguard-commons/)
+[![Demo Video](https://img.shields.io/badge/YouTube_Demo-1m45s-BE123C?style=flat-square)](https://youtu.be/8Bu124kpdmw)
 [![Spec](https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-0369A1?style=flat-square)](./agent-manifest.json)
 [![License](https://img.shields.io/badge/License-MIT-047857?style=flat-square)](./LICENSE)
 
-![RxGuard Commons Preview](docs/cover.png)
+[![RxGuard Commons Demo](docs/cover.png)](https://youtu.be/8Bu124kpdmw)
 
 ---
 
