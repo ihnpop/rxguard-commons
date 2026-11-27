@@ -7,6 +7,8 @@
 [![Spec](https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-0369A1?style=flat-square)](./agent-manifest.json)
 [![License](https://img.shields.io/badge/License-MIT-047857?style=flat-square)](./LICENSE)
 
+![RxGuard Commons Preview](docs/cover.png)
+
 ---
 
 ## Why RxGuard Commons?
